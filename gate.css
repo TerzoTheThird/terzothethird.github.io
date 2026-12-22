@@ -1,0 +1,100 @@
+/* עמוד השער: קודקוד (ירוק, מונוספייס) מול ערפל (כחול לילה, תכלת). הצבעים מ-src/style.css ומ-arafel/arafel.css. */
+@font-face { font-family: 'Cousine'; font-weight: 700; src: url(fonts/cousine-bold.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Cousine'; font-weight: 400; src: url(fonts/cousine.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: 'Heebo'; font-weight: 100 900; src: url(fonts/heebo.woff2) format('woff2'); font-display: swap; }
+@property --shift { syntax: '<length>'; inherits: true; initial-value: 0px; }
+
+:root {
+  --green: #7de3a1; --kod-bg: #0a0f0c; --kod-text: #dfe6e1;
+  --blue: #5cc8ff; --ara-bg: #0a1018; --ara-text: #e4eef6;
+  --yellow: #fcd116; /* הצהוב של דגל המרקה, וגם של שלטי עבודה */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #05080a; }
+body { -webkit-tap-highlight-color: transparent; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+canvas { display: block; pointer-events: none; }
+a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* ---------- שני העולמות. קו התפר: 53vw למעלה, 47vw למטה, וזז קצת לטובת הצד שהעכבר בו ---------- */
+.gate { position: relative; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; --shift: 0px; transition: --shift .7s cubic-bezier(.2, .7, .2, 1); }
+.gate:has(.kod:hover) { --shift: -1.6vw; }
+.gate:has(.ara:hover) { --shift: 1.6vw; }
+.world { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+.kod { left: 40vw; right: 0; background: var(--kod-bg); color: var(--kod-text); font-family: 'Cousine', 'Courier New', monospace;
+  clip-path: polygon(calc(13vw + var(--shift)) 0, 100% 0, 100% 100%, calc(7vw + var(--shift)) 100%); }
+.ara { left: 0; width: 60vw; color: var(--ara-text); font-family: 'Heebo', system-ui, sans-serif;
+  background: linear-gradient(#060b14 0%, #0b1c2e 45%, #1b4261 78%, #2c5d80 100%);
+  clip-path: polygon(0 0, calc(53vw + var(--shift)) 0, calc(47vw + var(--shift)) 100%, 0 100%); }
+.seam { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#eafff2, var(--green) 30%, var(--blue) 75%, #eaf8ff);
+  clip-path: polygon(calc(53vw + var(--shift) - 1.5px) 0, calc(53vw + var(--shift) + 1.5px) 0, calc(47vw + var(--shift) + 1.5px) 100%, calc(47vw + var(--shift) - 1.5px) 100%); }
+
+/* ---------- קודקוד ---------- */
+.land, .land canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.land { --x: 50%; --y: 34%; --r: 230px; }
+.land .lit { -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%); mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%); }
+.scope { position: absolute; left: 0; top: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); overflow: visible; fill: none; stroke: var(--green); stroke-width: 1.6;
+  transform: translate(calc(var(--x) - var(--r)), calc(var(--y) - var(--r))); }
+.scope .hair { opacity: .28; stroke-width: 1; }
+.scope .thin { opacity: .35; }
+.scope .spin { stroke-width: 3; stroke-dasharray: 14 10.35; animation: spin 24s linear infinite; }
+.scope .ticks { opacity: .7; }
+.scope .dot { fill: var(--green); stroke: none; }
+.kod::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 38%, rgba(10, 15, 12, .9) 78%); }
+.kod-text { position: absolute; z-index: 1; right: clamp(20px, 3.6vw, 80px); bottom: clamp(26px, 6vh, 72px); }
+.kod h1 { margin: 0; font-size: min(13.4vw, 34vh); line-height: 1; letter-spacing: -.05em; color: var(--green); white-space: nowrap; margin-right: -.05em;
+  text-shadow: 0 0 .28em rgba(125, 227, 161, .38); }
+.kod p { margin: 1.1em 0 1.3em; font-size: clamp(1rem, 1.35vw, 1.6rem); }
+.enter { display: inline-block; padding: .95em 1.7em .7em; border-radius: 8px; background: var(--green); color: #06150c; font-weight: 700; font-size: clamp(1.05rem, 1.35vw, 1.6rem); text-decoration: none; transition: box-shadow .25s, background .25s; }
+.enter:hover, .kod:hover .enter { background: #a5f3c0; box-shadow: 0 0 44px rgba(125, 227, 161, .5); }
+.enter::before { content: ''; position: absolute; inset: -100vh -100vw; } /* כל הצד של קודקוד לחיץ */
+
+/* ---------- ערפל ---------- */
+.ara canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.ara .front { -webkit-mask-image: linear-gradient(transparent 48%, #000 88%); mask-image: linear-gradient(transparent 48%, #000 88%); }
+.ara .works { top: auto; bottom: 0; height: auto; image-rendering: pixelated; }
+.clawd { position: absolute; left: 0; top: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+
+/* השלט: על שני עמודים, CLAWD עובר מתחתיו. במסך צר הוא פס בתחתית (gate.js מוסיף .bar) */
+.sign { position: absolute; left: 14px; bottom: calc(var(--ground) + var(--u) * 18); width: calc(var(--u) * 38); direction: rtl; text-align: center; background: var(--yellow); color: #0b0b0b; padding: calc(var(--u) * 5) calc(var(--u) * 2) calc(var(--u) * 3.2); border-radius: 3px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45); isolation: isolate; }
+.sign::before { content: ''; position: absolute; inset: 0 0 auto; height: calc(var(--u) * 2.6); border-radius: 3px 3px 0 0; background: repeating-linear-gradient(-45deg, #0b0b0b 0 calc(var(--u) * 2.4), var(--yellow) 0 calc(var(--u) * 4.8)); }
+.sign::after { content: ''; position: absolute; z-index: -1; top: 100%; right: calc(var(--u) * 3); width: calc(var(--u) * 1.4); height: calc(var(--u) * 18); background: #3a4653; } /* העמוד הימני. משמאל השלט נשען על התורן של המרקה */
+.sign p { margin: 0 0 .7em; font-weight: 800; font-size: clamp(17px, calc(var(--u) * 5.2), 34px); line-height: 1.15; text-wrap: balance; }
+.sign a { display: block; background: #0b0b0b; color: var(--yellow); text-decoration: none; font-weight: 800; font-size: clamp(16px, calc(var(--u) * 4.6), 30px); line-height: 1; padding: .72em .3em; border-radius: 3px; white-space: nowrap; transition: background .2s, color .2s; }
+.sign a:hover { background: #fff; color: #0b0b0b; }
+.bar .sign { left: 14px; right: auto; width: calc(47vw - 34px); bottom: max(14px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 12px 12px; }
+.bar .sign::before { height: 8px; background: repeating-linear-gradient(-45deg, #0b0b0b 0 8px, var(--yellow) 0 16px); }
+.bar .sign::after { display: none; }
+.bar .sign p { margin: 0; text-align: right; font-size: clamp(16px, 4.6vw, 22px); }
+.bar .sign a { flex: none; padding: .85em 1em; font-size: clamp(16px, 4.4vw, 20px); }
+
+/* ---------- טלפון וטאבלט: אחד מעל השני, עם אותו חיתוך אלכסוני ---------- */
+@media (max-width: 1000px) {
+  .gate { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; --cut: 8vw; --kh: max(42svh, 292px); }
+  .gate, .gate:has(.kod:hover), .gate:has(.ara:hover) { --shift: 0px; }
+  .world { position: relative; left: 0; right: 0; width: 100%; }
+  .kod { height: var(--kh); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
+  .ara { flex: 1 0 auto; margin-top: calc(0px - var(--cut)); min-height: max(calc(58svh + var(--cut)), 400px); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
+  .seam { inset: calc(var(--kh) - var(--cut) - 2px) 0 auto; height: calc(var(--cut) + 4px); background: linear-gradient(90deg, var(--blue), var(--green)); clip-path: polygon(0 calc(100% - 4px), 100% 0, 100% 4px, 0 100%); }
+  .bar .sign { width: auto; right: 14px; }
+  .kod-text { bottom: calc(var(--cut) + 12px); right: 20px; }
+  .kod h1 { font-size: min(27vw, 21svh); }
+  .kod p { margin: .5em 0 .8em; }
+}
+
+/* ---------- כניסה: שני העולמות נסגרים זה על זה, והתפר נדלק ---------- */
+@keyframes from-right { from { transform: translateX(100%); } }
+@keyframes from-left { from { transform: translateX(-100%); } }
+@keyframes seam-on { 0%, 70% { opacity: 0; filter: brightness(1); } 76% { opacity: 1; filter: brightness(3); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .kod { animation: from-right .95s cubic-bezier(.7, 0, .2, 1) backwards; }
+  .ara { animation: from-left .95s cubic-bezier(.7, 0, .2, 1) backwards; }
+  .seam { animation: seam-on 1.3s ease-out backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate { transition: none; }
+  .scope .spin { animation: none; }
+}
