@@ -1,11 +1,11 @@
-/* עמוד השער: קודקוד (ירוק, מונוספייס) מול ערפל (כחול לילה, תכלת). הצבעים מ-src/style.css ומ-arafel/arafel.css. */
+/* עמוד השער: קודקוד (וורמיליון, מונוספייס) מול ערפל (כחול לילה, תכלת). הצבעים מ-src/style.css ומ-arafel/arafel.css. */
 @font-face { font-family: 'Cousine'; font-weight: 700; src: url(fonts/cousine-bold.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: 'Cousine'; font-weight: 400; src: url(fonts/cousine.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: 'Heebo'; font-weight: 100 900; src: url(fonts/heebo.woff2) format('woff2'); font-display: swap; }
 @property --shift { syntax: '<length>'; inherits: true; initial-value: 0px; }
 
 :root {
-  --green: #7de3a1; --kod-bg: #0a0f0c; --kod-text: #dfe6e1;
+  --red: #ff5237; --red-text: #ff5a40; --kod-bg: #0c0908; --kod-text: #f4ebdd;
   --blue: #5cc8ff; --ara-bg: #0a1018; --ara-text: #e4eef6;
   --yellow: #fcd116; /* הצהוב של דגל המרקה, וגם של שלטי עבודה */
   color-scheme: dark;
@@ -27,27 +27,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset:
 .ara { left: 0; width: 60vw; color: var(--ara-text); font-family: 'Heebo', system-ui, sans-serif;
   background: linear-gradient(#060b14 0%, #0b1c2e 45%, #1b4261 78%, #2c5d80 100%);
   clip-path: polygon(0 0, calc(53vw + var(--shift)) 0, calc(47vw + var(--shift)) 100%, 0 100%); }
-.seam { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#eafff2, var(--green) 30%, var(--blue) 75%, #eaf8ff);
+.seam { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(#ffe3da, var(--red) 30%, var(--blue) 75%, #eaf8ff);
   clip-path: polygon(calc(53vw + var(--shift) - 1.5px) 0, calc(53vw + var(--shift) + 1.5px) 0, calc(47vw + var(--shift) + 1.5px) 100%, calc(47vw + var(--shift) - 1.5px) 100%); }
 
 /* ---------- קודקוד ---------- */
 .land, .land canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .land { --x: 50%; --y: 34%; --r: 230px; }
 .land .lit { -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%); mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 60%, transparent 100%); }
-.scope { position: absolute; left: 0; top: 0; width: calc(var(--r) * 2); height: calc(var(--r) * 2); overflow: visible; fill: none; stroke: var(--green); stroke-width: 1.6;
-  transform: translate(calc(var(--x) - var(--r)), calc(var(--y) - var(--r))); }
-.scope .hair { opacity: .28; stroke-width: 1; }
-.scope .thin { opacity: .35; }
-.scope .spin { stroke-width: 3; stroke-dasharray: 14 10.35; animation: spin 24s linear infinite; }
-.scope .ticks { opacity: .7; }
-.scope .dot { fill: var(--green); stroke: none; }
-.kod::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 38%, rgba(10, 15, 12, .9) 78%); }
+/* הלוגו במקום כוונת: האור הולך עם העכבר, והלוגו אחריו אבל נשאר מעל הכותרת (--lx, --ly מ-gate.js) */
+.emblem { position: absolute; z-index: 1; left: 0; top: 0; width: var(--lw); height: auto; transform: translate(calc(var(--lx) - 50%), calc(var(--ly) - 50%)); pointer-events: none;
+  filter: drop-shadow(0 0 34px rgba(240, 57, 30, .4)); }
+.kod::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(transparent 38%, rgba(12, 9, 8, .9) 78%); }
 .kod-text { position: absolute; z-index: 1; right: clamp(20px, 3.6vw, 80px); bottom: clamp(26px, 6vh, 72px); }
-.kod h1 { margin: 0; font-size: min(13.4vw, 34vh); line-height: 1; letter-spacing: -.05em; color: var(--green); white-space: nowrap; margin-right: -.05em;
-  text-shadow: 0 0 .28em rgba(125, 227, 161, .38); }
+.kod h1 { margin: 0; font-size: min(14.8vw, 37vh); line-height: 1; color: var(--red-text); white-space: nowrap; margin-right: -.041em;
+  text-shadow: 0 0 .28em rgba(240, 57, 30, .45); }
+/* ב-Cousine כל אות תופסת אותו רוחב, אז הרווחים יוצאים לא שווים. כאן הרווח נקבע לכל זוג לפי העין: קו, וד, דק */
+.kod h1 span:nth-child(3n+1) { margin-left: -.157em; }
+.kod h1 span:nth-child(3n+2) { margin-left: -.155em; }
+.kod h1 span:nth-child(3) { margin-left: .033em; }
 .kod p { margin: 1.1em 0 1.3em; font-size: clamp(1rem, 1.35vw, 1.6rem); }
-.enter { display: inline-block; padding: .95em 1.7em .7em; border-radius: 8px; background: var(--green); color: #06150c; font-weight: 700; font-size: clamp(1.05rem, 1.35vw, 1.6rem); text-decoration: none; transition: box-shadow .25s, background .25s; }
-.enter:hover, .kod:hover .enter { background: #a5f3c0; box-shadow: 0 0 44px rgba(125, 227, 161, .5); }
+.enter { display: inline-block; padding: .95em 1.7em .7em; border-radius: 8px; background: var(--red); color: #0c0908; font-weight: 700; font-size: clamp(1.05rem, 1.35vw, 1.6rem); text-decoration: none; transition: box-shadow .25s, background .25s; }
+.enter:hover, .kod:hover .enter { background: #ff6a50; box-shadow: 0 0 44px rgba(240, 57, 30, .55); }
 .enter::before { content: ''; position: absolute; inset: -100vh -100vw; } /* כל הצד של קודקוד לחיץ */
 
 /* ---------- ערפל ---------- */
@@ -72,15 +72,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset:
 
 /* ---------- טלפון וטאבלט: אחד מעל השני, עם אותו חיתוך אלכסוני ---------- */
 @media (max-width: 1000px) {
-  .gate { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; --cut: 8vw; --kh: max(42svh, 292px); }
+  .gate { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; --cut: 8vw; --kh: max(50svh, 400px); }
   .gate, .gate:has(.kod:hover), .gate:has(.ara:hover) { --shift: 0px; }
   .world { position: relative; left: 0; right: 0; width: 100%; }
   .kod { height: var(--kh); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
-  .ara { flex: 1 0 auto; margin-top: calc(0px - var(--cut)); min-height: max(calc(58svh + var(--cut)), 400px); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
-  .seam { inset: calc(var(--kh) - var(--cut) - 2px) 0 auto; height: calc(var(--cut) + 4px); background: linear-gradient(90deg, var(--blue), var(--green)); clip-path: polygon(0 calc(100% - 4px), 100% 0, 100% 4px, 0 100%); }
+  .ara { flex: 1 0 auto; margin-top: calc(0px - var(--cut)); min-height: max(calc(50svh + var(--cut)), 400px); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
+  .seam { inset: calc(var(--kh) - var(--cut) - 2px) 0 auto; height: calc(var(--cut) + 4px); background: linear-gradient(90deg, var(--blue), var(--red)); clip-path: polygon(0 calc(100% - 4px), 100% 0, 100% 4px, 0 100%); }
   .bar .sign { width: auto; right: 14px; }
   .kod-text { bottom: calc(var(--cut) + 12px); right: 20px; }
-  .kod h1 { font-size: min(27vw, 21svh); }
+  .kod h1 { font-size: min(30vw, 23svh); }
   .kod p { margin: .5em 0 .8em; }
 }
 
@@ -88,13 +88,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid #fff; outline-offset:
 @keyframes from-right { from { transform: translateX(100%); } }
 @keyframes from-left { from { transform: translateX(-100%); } }
 @keyframes seam-on { 0%, 70% { opacity: 0; filter: brightness(1); } 76% { opacity: 1; filter: brightness(3); } }
-@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes logo-on { 0%, 62% { opacity: 0; scale: 1.5; } 80% { opacity: 1; scale: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   .kod { animation: from-right .95s cubic-bezier(.7, 0, .2, 1) backwards; }
   .ara { animation: from-left .95s cubic-bezier(.7, 0, .2, 1) backwards; }
   .seam { animation: seam-on 1.3s ease-out backwards; }
+  .emblem { animation: logo-on 1.5s cubic-bezier(.2, .7, .2, 1) backwards; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gate { transition: none; }
-  .scope .spin { animation: none; }
 }

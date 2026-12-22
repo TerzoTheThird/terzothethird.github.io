@@ -1,5 +1,5 @@
 /* עמוד השער. בלי ספריות.
- * קודקוד: קווי גובה, וכוונת שהולכת אחרי העכבר ומאירה את השטח שמתחתיה.
+ * קודקוד: קווי גובה, אור שהולך אחרי העכבר, והלוגו של וורמיליון שהולך אחרי האור ונשאר מעל הכותרת (בטלפון: במקום, באמצע).
  * ערפל:   ערפל שמתפזר סביב העכבר, שני דגלים ברוח, ו-CLAWD שבונה את האות ל'.
  * לחיצה על CLAWD: קפיצה, ושפם / בלי שפם (כמו בציור שבעמוד "על המחבר(ים)"). בכוונה בלי רמז.
  */
@@ -44,6 +44,7 @@
 
   // ---------- קודקוד ----------
   const land = $('.land'), scope = { x: 0, y: 0, r: 0, w: 0, h: 0, restX: 0, restY: 0 };
+  const emblem = document.getElementById('emblem'), logo = { x: 0, y: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 };
   function buildKod() {
     const w = kod.clientWidth, h = kod.clientHeight, step = 9, scale = 340;
     const stacked = innerWidth <= 1000;
@@ -70,23 +71,33 @@
       const lit = cv.classList.contains('lit'), g = fit(cv, w, h, dpr);
       g.scale(dpr, dpr);
       lines.forEach(function (l) {
-        g.strokeStyle = lit ? (l[1] ? '#7de3a1' : '#3f8a5c') : (l[1] ? '#24402f' : '#17271d');
+        g.strokeStyle = lit ? (l[1] ? '#ff5a40' : '#a33420') : (l[1] ? '#4a2a20' : '#2a1d18');
         g.lineWidth = l[1] ? 1.8 : 1.1; g.stroke(l[0]);
       });
     });
     scope.w = w; scope.h = h;
-    scope.r = stacked ? Math.min(w * .3, h * .36) : Math.min(w * .27, h * .3);
-    scope.restX = stacked ? w * .3 : w * .56; scope.restY = stacked ? h * .36 : h * .33;
+    // הלוגו יושב בין ראש העמוד לכותרת, ולא עולה עליה ולא על התפר
+    const RATIO = 164 / 189.2, room = $('.kod-text').offsetTop, edge = stacked ? 0 : innerWidth * .13;
+    const lw = Math.min(stacked ? w * .5 : (w - edge) * .62, (room - 28) / RATIO * (stacked ? 1 : .88)), lh = lw * RATIO;
+    emblem.style.setProperty('--lw', lw.toFixed(1) + 'px'); 
+    const file = lw >= 330 ? 'logo-large-animated.svg' : 'logo-animated.svg'; if (emblem.getAttribute('src') !== file) emblem.src = file;
+    logo.minX = edge + lw / 2 + 14; logo.maxX = w - lw / 2 - 14; if (stacked) logo.minX = logo.maxX = w / 2; logo.minY = lh / 2 + 14; logo.maxY = Math.max(logo.minY, room - lh / 2 - 10);
+    scope.r = lw * (stacked ? .85 : .72);
+    scope.restX = stacked ? w / 2 : (logo.minX + logo.maxX) / 2; scope.restY = (logo.minY + logo.maxY) / 2;
     scope.x = scope.restX; scope.y = scope.restY;
     land.style.setProperty('--r', scope.r.toFixed(1) + 'px');
-    placeScope();
+    logo.x = scope.x; logo.y = scope.y; placeScope();
   }
-  function placeScope() { land.style.setProperty('--x', scope.x.toFixed(1) + 'px'); land.style.setProperty('--y', scope.y.toFixed(1) + 'px'); }
+  function placeScope() {
+    land.style.setProperty('--x', scope.x.toFixed(1) + 'px'); land.style.setProperty('--y', scope.y.toFixed(1) + 'px');
+    emblem.style.setProperty('--lx', logo.x.toFixed(1) + 'px'); emblem.style.setProperty('--ly', logo.y.toFixed(1) + 'px');
+  }
   function moveScope(t, dt) {
-    const p = inside(kod), drift = scope.r * .32;
+    const p = inside(kod), drift = scope.r * .12;
     const tx = p ? p.x : scope.restX + Math.sin(t * .00031) * drift, ty = p ? p.y : scope.restY + Math.sin(t * .00047 + 1) * drift * .6;
-    const k = 1 - Math.exp(-dt / (p ? 110 : 600));
+    const k = 1 - Math.exp(-dt / (p ? 110 : 600)), slow = 1 - Math.exp(-dt / 260);
     scope.x += (tx - scope.x) * k; scope.y += (ty - scope.y) * k;
+    logo.x += (clamp(scope.x, logo.minX, logo.maxX) - logo.x) * slow; logo.y += (clamp(scope.y, logo.minY, logo.maxY) - logo.y) * slow;
     placeScope();
   }
 
