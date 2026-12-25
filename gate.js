@@ -77,11 +77,11 @@
     });
     scope.w = w; scope.h = h;
     // הלוגו יושב בין ראש העמוד לכותרת, ולא עולה עליה ולא על התפר
-    const RATIO = 164 / 189.2, room = $('.kod-text').offsetTop, edge = stacked ? 0 : innerWidth * .13;
-    const lw = Math.min(stacked ? w * .5 : (w - edge) * .62, (room - 28) / RATIO * (stacked ? 1 : .88)), lh = lw * RATIO;
+    const RATIO = 164 / 189.2, room = $('.kod-text').offsetTop, edge = stacked ? 0 : innerWidth * .13, head = stacked ? 14 : 58; // במחשב הלוגו נשאר מתחת לקישור לאינסטגרם
+    const lw = Math.min(stacked ? w * .5 : (w - edge) * .62, (stacked ? room - 28 : Math.min((room - 28) * .88, room - head - 10)) / RATIO), lh = lw * RATIO;
     emblem.style.setProperty('--lw', lw.toFixed(1) + 'px'); 
     const file = lw >= 330 ? 'logo-large-animated.svg' : 'logo-animated.svg'; if (emblem.getAttribute('src') !== file) emblem.src = file;
-    logo.minX = edge + lw / 2 + 14; logo.maxX = w - lw / 2 - 14; if (stacked) logo.minX = logo.maxX = w / 2; logo.minY = lh / 2 + 14; logo.maxY = Math.max(logo.minY, room - lh / 2 - 10);
+    logo.minX = edge + lw / 2 + 14; logo.maxX = w - lw / 2 - 14; if (stacked) logo.minX = logo.maxX = w / 2; logo.minY = lh / 2 + head; logo.maxY = Math.max(logo.minY, room - lh / 2 - 10);
     scope.r = lw * (stacked ? .85 : .72);
     scope.restX = stacked ? w / 2 : (logo.minX + logo.maxX) / 2; scope.restY = (logo.minY + logo.maxY) / 2;
     scope.x = scope.restX; scope.y = scope.restY;
